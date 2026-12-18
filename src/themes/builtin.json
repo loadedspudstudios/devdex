@@ -1,0 +1,52 @@
+[
+  {
+    "key": "field-red",
+    "name": "Field Red",
+    "tokens": {
+      "casing": "#C8102E", "casing-shade": "#8E0B20", "casing-highlight": "#F04A5E",
+      "screen": "#DDE8D6", "screen-ink": "#1C2B1E", "screen-dark": "#0F1A14", "screen-dark-ink": "#B9F5C8",
+      "bezel": "#2B2B2B", "button-primary": "#1E88E5", "button-danger": "#E53935",
+      "led-ok": "#3DDC84", "led-busy": "#4FC3F7", "led-warn": "#FFC107", "led-error": "#FF5252"
+    }
+  },
+  {
+    "key": "midnight",
+    "name": "Midnight",
+    "tokens": {
+      "casing": "#2A2D34", "casing-shade": "#16181D", "casing-highlight": "#4A4F5A",
+      "screen": "#0E3B3A", "screen-ink": "#7CF5B0", "screen-dark": "#061A19", "screen-dark-ink": "#9FF0D0",
+      "bezel": "#0B0C0F", "button-primary": "#26A69A", "button-danger": "#EF5350",
+      "led-ok": "#3DDC84", "led-busy": "#4FC3F7", "led-warn": "#FFC107", "led-error": "#FF5252"
+    }
+  },
+  {
+    "key": "studio-spud",
+    "name": "Studio Spud",
+    "tokens": {
+      "casing": "#8B5A2B", "casing-shade": "#5E3B1A", "casing-highlight": "#B07A45",
+      "screen": "#FAF6EE", "screen-ink": "#3B2A1A", "screen-dark": "#2B2118", "screen-dark-ink": "#F3E3C8",
+      "bezel": "#3A2A1C", "button-primary": "#D9A441", "button-danger": "#C0392B",
+      "led-ok": "#3DDC84", "led-busy": "#4FC3F7", "led-warn": "#FFC107", "led-error": "#FF5252"
+    }
+  },
+  {
+    "key": "honeycomb",
+    "name": "Honeycomb",
+    "tokens": {
+      "casing": "#F2A900", "casing-shade": "#A87400", "casing-highlight": "#FFC93C",
+      "screen": "#FFF6C7", "screen-ink": "#1A1A1A", "screen-dark": "#1A1608", "screen-dark-ink": "#FFE27A",
+      "bezel": "#111111", "button-primary": "#222222", "button-danger": "#D32F2F",
+      "led-ok": "#3DDC84", "led-busy": "#4FC3F7", "led-warn": "#FFC107", "led-error": "#FF5252"
+    }
+  },
+  {
+    "key": "arcane",
+    "name": "Arcane",
+    "tokens": {
+      "casing": "#4B1D7A", "casing-shade": "#2E0F4D", "casing-highlight": "#7438B0",
+      "screen": "#0A0612", "screen-ink": "#5CE1E6", "screen-dark": "#05030A", "screen-dark-ink": "#C9A6FF",
+      "bezel": "#1A0F29", "button-primary": "#8E44EC", "button-danger": "#E53958",
+      "led-ok": "#3DDC84", "led-busy": "#4FC3F7", "led-warn": "#FFC107", "led-error": "#FF5252"
+    }
+  }
+]
