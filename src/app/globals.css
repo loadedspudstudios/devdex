@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
+/* Dex design tokens. Defaults are the "Field Red" theme; ThemeProvider overrides them at runtime. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dex-casing: #c8102e;
+  --dex-casing-shade: #8e0b20;
+  --dex-casing-highlight: #f04a5e;
+  --dex-screen: #dde8d6;
+  --dex-screen-ink: #1c2b1e;
+  --dex-screen-dark: #0f1a14;
+  --dex-screen-dark-ink: #b9f5c8;
+  --dex-bezel: #2b2b2b;
+  --dex-button-primary: #1e88e5;
+  --dex-button-danger: #e53935;
+  --dex-led-ok: #3ddc84;
+  --dex-led-busy: #4fc3f7;
+  --dex-led-warn: #ffc107;
+  --dex-led-error: #ff5252;
+  --dex-accent: var(--dex-button-primary); /* the active game's accent colour */
+  --dex-radius-device: 28px;
+  --dex-radius-screen: 12px;
+
+  /* shadcn/ui variables map onto dex tokens so stock components inherit the theme. */
+  --background: var(--dex-screen);
+  --foreground: var(--dex-screen-ink);
+  --primary: var(--dex-button-primary);
+  --primary-foreground: #ffffff;
+  --destructive: var(--dex-button-danger);
+  --border: color-mix(in srgb, var(--dex-screen-ink) 25%, transparent);
+  --ring: var(--dex-button-primary);
 }
 
 @theme inline {
+  --color-dex-casing: var(--dex-casing);
+  --color-dex-casing-shade: var(--dex-casing-shade);
+  --color-dex-casing-highlight: var(--dex-casing-highlight);
+  --color-dex-screen: var(--dex-screen);
+  --color-dex-screen-ink: var(--dex-screen-ink);
+  --color-dex-screen-dark: var(--dex-screen-dark);
+  --color-dex-screen-dark-ink: var(--dex-screen-dark-ink);
+  --color-dex-bezel: var(--dex-bezel);
+  --color-dex-button-primary: var(--dex-button-primary);
+  --color-dex-button-danger: var(--dex-button-danger);
+  --color-dex-led-ok: var(--dex-led-ok);
+  --color-dex-led-busy: var(--dex-led-busy);
+  --color-dex-led-warn: var(--dex-led-warn);
+  --color-dex-led-error: var(--dex-led-error);
+  --color-dex-accent: var(--dex-accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+  --radius-device: var(--dex-radius-device);
+  --radius-screen: var(--dex-radius-screen);
+  --font-display: var(--font-press-start), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #3a3a3a, #121212 70%);
+  color: var(--dex-screen-ink);
+  font-family: var(--font-sans);
 }
+
+@layer components {
+/* Glossy casing: two-stop gradient, inner highlight, soft drop shadow. */
+.dex-casing {
+  background: linear-gradient(160deg, var(--dex-casing-highlight) 0%, var(--dex-casing) 35%, var(--dex-casing) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
+    inset 0 -3px 0 var(--dex-casing-shade),
+    0 18px 40px rgb(0 0 0 / 0.45);
+}
+
+/* Inset glass screen with scanlines and a faint vignette. */
+.dex-glass {
+  position: relative;
+  background: var(--dex-screen);
+  color: var(--dex-screen-ink);
+  box-shadow:
+    inset 0 2px 8px rgb(0 0 0 / 0.35),
+    inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.dex-glass[data-tone="secondary"] {
+  background: var(--dex-screen-dark);
+  color: var(--dex-screen-dark-ink);
+}
+.dex-glass::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.12) 100%),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.03) 0 1px, transparent 1px 3px);
+}
+html[data-scanlines="off"] .dex-glass::after {
+  background: radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.12) 100%);
+}
+
+/* Physical buttons: 2px travel and darker shade on press, 80ms. */
+.dex-press {
+  transition: transform 80ms ease-out, filter 80ms ease-out, box-shadow 80ms ease-out;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.dex-press:active,
+.dex-press[data-pressed="true"] {
+  transform: translateY(2px);
+  filter: brightness(0.85);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+@keyframes dex-led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes dex-led-flash {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.2; }
+}
+@keyframes dex-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.dex-led-busy { animation: dex-led-pulse 1.2s ease-in-out infinite; }
+.dex-led-flash { animation: dex-led-flash 0.6s ease-in-out 1; }
+.dex-wipe { animation: dex-wipe 150ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dex-led-busy, .dex-led-flash, .dex-wipe { animation: none; }
+  .dex-glass::after {
+    background: radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.12) 100%);
+  }
+  .dex-press { transition: none; }
+}
+
+}
+
+/* Focus rings stay visible on every theme. */
+:focus-visible {
+  outline: 3px solid var(--dex-led-busy);
+  outline-offset: 2px;
+}
+
+/* Tiptap editor content */
+.dex-prose { line-height: 1.55; }
+.dex-prose :where(h1) { font-size: 1.35rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.dex-prose :where(h2) { font-size: 1.15rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.dex-prose :where(h3) { font-size: 1rem; font-weight: 700; margin: 0.6em 0 0.3em; }
+.dex-prose :where(p) { margin: 0.35em 0; }
+.dex-prose :where(ul) { list-style: disc; padding-left: 1.4em; }
+.dex-prose :where(ol) { list-style: decimal; padding-left: 1.4em; }
+.dex-prose :where(blockquote) { border-left: 3px solid currentColor; padding-left: 0.8em; opacity: 0.85; }
+.dex-prose :where(code) { font-family: var(--font-mono); font-size: 0.9em; background: rgb(0 0 0 / 0.08); padding: 0 0.25em; border-radius: 4px; }
+.dex-prose :where(pre) { font-family: var(--font-mono); background: rgb(0 0 0 / 0.12); padding: 0.6em 0.8em; border-radius: 8px; overflow-x: auto; }
+.dex-prose :where(pre code) { background: none; padding: 0; }
+.dex-prose :where(a) { text-decoration: underline; }
+.dex-prose :where(img) { max-width: 100%; border-radius: 8px; }
+.dex-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ProseMirror:focus { outline: none; }
