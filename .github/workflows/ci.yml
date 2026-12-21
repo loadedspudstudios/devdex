@@ -43,10 +43,12 @@ jobs:
             echo "INNGEST_DEV=1"
           } >> .env.local
       - run: npm run test:integration
+      # Desktop first: its static export also writes .next, so the web build comes last
+      # and .next always holds a servable web build.
+      - run: npm run build:desktop
       - run: npm run build
         env:
           DEVDEX_ALLOW_LOCAL_WEBHOOKS: "1"
-      - run: npm run build:desktop
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
