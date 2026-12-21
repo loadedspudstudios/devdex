@@ -13,7 +13,7 @@ Current phase and acceptance checks: docs/milestones.md. Work on ONE phase at a 
 - npm run test:integration    # RLS and queue tests against local Supabase
 - npm run test:e2e            # Playwright (starts the app and the Inngest dev server)
 - npm run db:types            # regenerate src/server/db/types.ts after a migration
-- npm run build:desktop       # static export for Tauri (no API routes, no proxy)
+- npm run build:desktop       # static export for Tauri (no API routes, no proxy). It also overwrites .next: run npm run build again before npm run start
 
 ## Non-negotiable rules
 1. Screens are client components using hooks in src/hooks. No Server Actions, no server-component data fetching.

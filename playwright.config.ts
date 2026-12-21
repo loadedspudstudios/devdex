@@ -27,7 +27,9 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
     {
-      command: process.env.CI ? "npm run start" : "npm run dev",
+      // Dev server in CI too: the localhost webhook receiver only works outside production mode
+      // (assertSafeOutboundUrl ignores DEVDEX_ALLOW_LOCAL_WEBHOOKS when NODE_ENV=production).
+      command: "npm run dev",
       url: `http://localhost:${PORT}/api/v1/health`,
       reuseExistingServer: true,
       timeout: 180_000,
