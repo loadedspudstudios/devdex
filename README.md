@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevDex
 
-## Getting Started
+A handheld-scanner-styled dev log manager and multi-platform publisher for indie game studios. Write a dev log once, preview it per platform, and publish to Discord, custom webhooks and Reddit (X, LinkedIn and Facebook later) with per-destination status, retries and history.
 
-First, run the development server:
+Stack: Next.js 16 (App Router), TypeScript, Tailwind v4, Supabase (Postgres, Auth, Storage, Realtime), Inngest, Tiptap, TanStack Query, Zustand, Zod. Desktop (Tauri) later from the same code.
+
+- Spec: [docs/blueprint.md](docs/blueprint.md)
+- Phase checks: [docs/milestones.md](docs/milestones.md)
+- Adapters: [docs/adapters](docs/adapters)
+- Rules for Claude Code: [CLAUDE.md](CLAUDE.md)
+
+## Run locally (Windows 11, macOS or Linux)
+Needs Node 22+, Docker Desktop and Git.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:start                 # first run downloads Docker images
+npm run db:reset                 # applies migrations and seed.sql
+cp .env.example .env.local       # PowerShell: Copy-Item .env.example .env.local
+# Fill .env.local: Supabase URL and keys from `npx supabase status -o env`,
+# NEXT_PUBLIC_APP_URL=http://localhost:3000, INNGEST_DEV=1, and generate
+# DEVDEX_ENC_KEY_V1 and OAUTH_STATE_SECRET (commands are in .env.example).
+npm run inngest                  # terminal 2: Inngest dev server on :8288
+npm run dev                      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sign in with a magic link. Local e-mails land in Mailpit at http://localhost:54324.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
+```bash
+npm run typecheck && npm run lint
+npm test                         # unit (Vitest + MSW)
+npm run test:coverage            # unit with the 80% coverage gate
+npm run test:integration         # RLS and queue, needs local Supabase
+npm run test:e2e                 # Playwright: publish flow, all screens, uploads, axe
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
+```
+src/app          screens (client components) and API routes (route.api.ts under /api/v1)
+src/core         pure code: types, Zod schemas, content renderers, theme contrast
+src/server       auth, services, crypto, adapters, publishing, Inngest functions
+src/components   device shell (DexFrame, DexScreen, DPad…), editor, forms
+src/hooks        TanStack Query hooks; src/lib/platform.ts is the only browser/Tauri bridge
+supabase         migrations 0001–0011 and seed.sql
+tests            unit, integration, e2e
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploys
+Pushing migrations (`supabase db push`) and production deploys are manual. See section 11 of the blueprint.

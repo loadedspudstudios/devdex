@@ -1,0 +1,45 @@
+{
+  "type": "doc",
+  "content": [
+    { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "What's new in v0.4" }] },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Fog of war is " },
+        { "type": "text", "text": "faster", "marks": [{ "type": "bold" }] },
+        { "type": "text", "text": " and " },
+        { "type": "text", "text": "prettier", "marks": [{ "type": "italic" }] },
+        { "type": "text", "text": ". See " },
+        { "type": "text", "text": "the wiki", "marks": [{ "type": "link", "attrs": { "href": "https://example.com/wiki" } }] },
+        { "type": "text", "text": "." }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "New hex tiles" }] }] },
+        {
+          "type": "listItem",
+          "content": [
+            { "type": "paragraph", "content": [{ "type": "text", "text": "Bug fixes" }] },
+            {
+              "type": "bulletList",
+              "content": [{ "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Crash on load" }] }] }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": { "start": 1 },
+      "content": [
+        { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Download" }] }] },
+        { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Play" }] }] }
+      ]
+    },
+    { "type": "codeBlock", "attrs": { "language": "ts" }, "content": [{ "type": "text", "text": "const fog = true;" }] },
+    { "type": "blockquote", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Best update yet" }] }] },
+    { "type": "paragraph", "content": [{ "type": "text", "text": "Use ", "marks": [] }, { "type": "text", "text": "npm run dev", "marks": [{ "type": "code" }] }] }
+  ]
+}

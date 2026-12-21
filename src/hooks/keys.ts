@@ -1,0 +1,15 @@
+export const qk = {
+  me: ["me"] as const,
+  games: (archived = false) => ["games", { archived }] as const,
+  gamesAll: ["games"] as const,
+  devLogs: (filters: Record<string, unknown> = {}) => ["dev-logs", filters] as const,
+  devLogsAll: ["dev-logs"] as const,
+  devLog: (id: string) => ["dev-log", id] as const,
+  media: ["media"] as const,
+  templates: ["templates"] as const,
+  platforms: ["platforms"] as const,
+  connections: ["connections"] as const,
+  profiles: ["publishing-profiles"] as const,
+  queue: ["queue"] as const,
+  themes: ["themes"] as const,
+};
